@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: mini-qa-service
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+  profiles:
+    active: dev
+  jwt:
+    secret: change-me-please-256-bit-secret-key-0123456789abcdef
+    expiration-ms: 3600000
+server:
+  port: 8080
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
