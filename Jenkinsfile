@@ -3,7 +3,7 @@ pipeline {
   environment {
     SONARQUBE_ENV = 'sonarcloud' // Manage Jenkins -> System -> SonarQube servers
     SONAR_ORG     = 'mramdani'
-    SONAR_PROJECT = 'app-audit-back'
+    SONAR_PROJECT = 'moumouhr_app-audit-back'
     SONAR_TOKEN   = credentials('sonarcloud-token')  // Kind: Secret text
   }
   stages {
